@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cananeia500anos.com.br/sitemap.xml
