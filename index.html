@@ -569,7 +569,8 @@ a.breve{text-decoration:none}a.breve:hover .breve-txt{background:#fff;color:var(
   <div class="rv">
     <span class="kicker" style="color:var(--gold)">Jornada completa · 15 selos</span>
     <h2 style="margin-top:12px">Presentes<br>de <em>Cananéia</em></h2>
-    <p class="lead" style="margin-top:14px">Artes feitas à mão por mim, para levar de lembrança da cidade ou para presentear alguém. É o presente de quem completa a cartela.</p>
+    <p class="lead" style="margin-top:14px">Na jornada completa, você leva um conjunto de artes, ganha benefícios com parceiros e pode ter o seu nome no nosso memorial dos 500 anos.</p>
+    <p class="lead" style="margin-top:10px">Artes feitas à mão por mim, para levar de lembrança da cidade ou para presentear alguém:</p>
     <ul>
       <li>Um print de aquarela de Cananéia, para emoldurar ou presentear</li>
       <li>Um marcador de página feito à mão, em aquarela profissional</li>
@@ -717,7 +718,7 @@ function totalSelos(){
 }
 function terrComSelo(){var n=0;TER.forEach(function(t,ti){if(t.p.some(function(_,i){return temSelo(ti,i)}))n++});return n}
 function temRaro(){return RAROS.some(rareHas)}
-var NIVEIS=[{s:5,t:2,raro:false,premio:"um caderninho feito à mão"},{s:10,t:3,raro:false,premio:"benefícios com parceiros da cidade"},{s:15,t:0,raro:true,premio:"todos os presentes, benefícios com parceiros e o seu nome no memorial dos 500"}];
+var NIVEIS=[{s:5,t:2,raro:false,premio:"um caderninho feito à mão"},{s:10,t:3,raro:false,premio:"benefícios com parceiros da cidade"},{s:15,t:0,raro:true,premio:"todos os presentes, benefícios com parceiros e o seu nome no nosso memorial dos 500 anos"}];
 function nivelOk(nv,tot){return tot>=nv.s&&(!nv.t||terrComSelo()>=nv.t)&&(!nv.raro||temRaro())}
 function faltaNivel(nv,tot){var f=[],a=nv.s-tot,b=nv.t-terrComSelo();
   if(a>0)f.push(a+(a===1?" selo":" selos"));
@@ -863,7 +864,7 @@ function renderDots(){
   var aberto=NIVEIS.filter(function(n){return nivelOk(n,tot)&&!pedido(n)})[0];
   var feito=NIVEIS.some(function(n){return nivelOk(n,tot)&&pedido(n)});
   var html="";
-  if(aberto){ html+='<form class="kform" id="kform" data-nivel="'+aberto.s+'"><p><b>Pedido do presente da Fase '+(NIVEIS.indexOf(aberto)+1)+' ('+aberto.s+' selos)</b></p><input type="text" name="nome" placeholder="Como quer ser chamado?" autocomplete="name" required><input type="email" name="email" placeholder="seu e-mail" autocomplete="email" required><input type="text" name="cidade" placeholder="sua cidade" autocomplete="address-level2" required>'+(aberto.s===15?'<label class="consent"><input type="checkbox" name="memorial"> <span>Quero meu nome no memorial dos 500, no destaque do Instagram</span></label>':'')+'<label class="consent"><input type="checkbox" name="aceite"> <span>Aceito receber e-mails do Cananéia 500 anos</span></label><button class="btn" type="submit">Pedir meu presente</button></form>'; }
+  if(aberto){ html+='<form class="kform" id="kform" data-nivel="'+aberto.s+'"><p><b>Pedido do presente da Fase '+(NIVEIS.indexOf(aberto)+1)+' ('+aberto.s+' selos)</b></p><input type="text" name="nome" placeholder="Como quer ser chamado?" autocomplete="name" required><input type="email" name="email" placeholder="seu e-mail" autocomplete="email" required><input type="text" name="cidade" placeholder="sua cidade" autocomplete="address-level2" required>'+(aberto.s===15?'<label class="consent"><input type="checkbox" name="memorial"> <span>Quero meu nome no nosso memorial dos 500 anos, no destaque do Instagram</span></label>':'')+'<label class="consent"><input type="checkbox" name="aceite"> <span>Aceito receber e-mails do Cananéia 500 anos</span></label><button class="btn" type="submit">Pedir meu presente</button></form>'; }
   else if(feito){ html+='<div class="kit-ok"><p><b>Pedido feito!</b> Agora me manda no direct o print desta tela e uma foto sua em um dos lugares. Eu confiro e te aviso como receber o seu presente.</p><a class="btn" href="'+DM+'" target="_blank" rel="noopener" style="justify-self:start">Abrir o direct</a></div>'; }
   if(!document.getElementById("niv-l")) ka.innerHTML='<div id="niv-l"></div><div id="niv-f"></div>';
   document.getElementById("niv-l").innerHTML=lista;
